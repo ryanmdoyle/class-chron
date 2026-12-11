@@ -6,14 +6,14 @@
 	import Settings from '../components/Settings.svelte';
 	import BuyACoffee from '../components/BuyACoffee.svelte';
 
-	import soundIcon from '$lib/icons/sound.png';
-	import noSoundIcon from '$lib/icons/noSound.png';
+	import soundIcon from '#lib/icons/sound.png';
+	import noSoundIcon from '#lib/icons/noSound.png';
 
-	let isSound = false;
-	let isSettings = false;
-	let primaryColor: string = '#23ce7f';
-	let secondaryColor: string = '#a451c8';
-	let loaded = false;
+	let isSound = $state(false);
+	let isSettings = $state(false);
+	let primaryColor: string = $state('#23ce7f');
+	let secondaryColor: string = $state('#a451c8');
+	let loaded = $state(false);
 
 	setContext('toggleSettings', toggleSettings);
 
@@ -89,7 +89,7 @@
 					id="primaryColor"
 					name="primaryColor"
 					value={primaryColor}
-					on:change={(e) => {
+					onchange={(e) => {
 						setPrimary(e);
 					}}
 				/>
@@ -102,7 +102,7 @@
 					id="secondaryColor"
 					name="secondaryColor"
 					value={secondaryColor}
-					on:change={(e) => {
+					onchange={(e) => {
 						setSecondary(e);
 					}}
 				/>
@@ -113,11 +113,11 @@
 		<div class="sound-controls">
 			<Settings />
 			{#if isSound}
-				<button on:click={toggleSound}>
+				<button onclick={toggleSound}>
 					<img class="sound-icon" src={soundIcon} alt="sound" />
 				</button>
 			{:else}
-				<button on:click={toggleSound}>
+				<button onclick={toggleSound}>
 					<img class="sound-icon" src={noSoundIcon} alt="no sound" />
 				</button>
 			{/if}

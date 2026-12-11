@@ -1,10 +1,10 @@
 <script lang="ts">
-	export let isSound: boolean;
+	let { isSound }: { isSound: boolean } = $props();
 
 	let audio: HTMLAudioElement;
-	let total = 180;
-	let timer: number;
-	let running = false;
+	let total = $state(180);
+	let timer: ReturnType<typeof setInterval> | undefined;
+	let running = $state(false);
 
 	function setTotal(minutes: number): void {
 		if (minutes >= 0) {
@@ -53,7 +53,7 @@
 		}
 	}
 
-	function clearTimer(timer: number): void {
+	function clearTimer(timer: ReturnType<typeof setInterval> | undefined): void {
 		if (isSound && running) {
 			audio.play();
 		}
@@ -66,7 +66,7 @@
 		total += 60;
 	}
 
-	function subTime(timer: number): void {
+	function subTime(timer: ReturnType<typeof setInterval> | undefined): void {
 		// if the timer is greater than 1 minute remaining (in seconds)
 		if (total - 60 >= 1) {
 			total -= 60;
@@ -86,20 +86,20 @@
 	</div>
 	<div class="timer-controls roboto-mono-400">
 		{#if running}
-			<button class="roboto-mono-400" id="stop-btn" on:click={() => stopTimer()}>Stop</button>
+			<button class="roboto-mono-400" id="stop-btn" onclick={() => stopTimer()}>Stop</button>
 		{:else}
-			<button class="roboto-mono-400" on:click={() => startTimer()}>Start</button>
+			<button class="roboto-mono-400" onclick={() => startTimer()}>Start</button>
 		{/if}
-		<button class="roboto-mono-400" on:click={() => clearTimer(timer)}>Clear</button>
-		<button class="roboto-mono-400" on:click={() => subTime(timer)}>-</button>
-		<button class="roboto-mono-400" on:click={() => addTime()}>+</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(1)}>1</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(2)}>2</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(3)}>3</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(5)}>5</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(10)}>10</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(15)}>15</button>
-		<button class="roboto-mono-400" on:click={() => setTotal(20)}>20</button>
+		<button class="roboto-mono-400" onclick={() => clearTimer(timer)}>Clear</button>
+		<button class="roboto-mono-400" onclick={() => subTime(timer)}>-</button>
+		<button class="roboto-mono-400" onclick={() => addTime()}>+</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(1)}>1</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(2)}>2</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(3)}>3</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(5)}>5</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(10)}>10</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(15)}>15</button>
+		<button class="roboto-mono-400" onclick={() => setTotal(20)}>20</button>
 	</div>
 </div>
 <audio src="https://class-chron.s3.us-west-1.amazonaws.com/bell.mp3" bind:this={audio}></audio>

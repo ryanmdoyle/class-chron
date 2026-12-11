@@ -1,13 +1,13 @@
-<script lang="js">
+<script lang="ts">
 	import { getContext } from 'svelte';
-	import settingsIcon from '$lib/icons/settings.png';
+	import settingsIcon from '#lib/icons/settings.png';
 
-	const toggle = getContext('toggleSettings');
+	const toggle = getContext<() => void>('toggleSettings');
 </script>
 
 <button
 	class="settings-button"
-	on:click={() => {
+	onclick={() => {
 		toggle();
 	}}
 >
