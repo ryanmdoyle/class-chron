@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	let time: string;
+	let time = $state('');
 
 	// Function to format the time in HH:MM AM/PM format
 	function formatTime(date: Date): string {

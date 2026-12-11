@@ -22,7 +22,7 @@ Class Chron is one screen with big targets and nothing else.
 
 ## Tech
 
-- [SvelteKit](https://kit.svelte.dev/) + TypeScript, Svelte 4
+- [SvelteKit 3](https://svelte.dev/docs/kit) + TypeScript, Svelte 5 (runes)
 - Vite, Vitest, ESLint, Prettier
 - Deployed on Netlify with `@sveltejs/adapter-netlify`
 
